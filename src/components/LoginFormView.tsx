@@ -5,7 +5,10 @@ import { TextField } from './ui/TextField'
 import { PasswordField } from './ui/PasswordField'
 import { Checkbox } from './ui/Checkbox'
 import { Button } from './ui/Button'
-import { GoogleButton } from './ui/GoogleButton'
+import { SocialIconButton } from './ui/SocialIconButton'
+import { GoogleIcon } from './ui/GoogleIcon'
+import { GitHubIcon } from './ui/GitHubIcon'
+import { FacebookIcon } from './ui/FacebookIcon'
 import { FormAlert } from './ui/FormAlert'
 import { NetworkErrorBanner } from './ui/NetworkErrorBanner'
 import { RateLimitNotice } from './ui/RateLimitNotice'
@@ -40,7 +43,7 @@ export function LoginFormView({
   const isDisabled = isSubmitting || isRateLimited
 
   return (
-    <AuthCard title="Masuk ke akun Anda">
+    <AuthCard title="Masuk">
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         {networkError && <NetworkErrorBanner onRetry={onRetryNetwork} />}
         {isRateLimited && (
@@ -51,6 +54,7 @@ export function LoginFormView({
         <TextField
           label="Email"
           type="email"
+          placeholder="username@gmail.com"
           autoComplete="email"
           error={errors.email?.message}
           disabled={isDisabled}
@@ -59,6 +63,7 @@ export function LoginFormView({
 
         <PasswordField
           label="Password"
+          placeholder="Password"
           autoComplete="current-password"
           error={errors.password?.message}
           disabled={isDisabled}
@@ -73,7 +78,7 @@ export function LoginFormView({
           />
           <a
             href="/forgot-password"
-            className="text-sm text-primary underline-offset-2 hover:underline"
+            className="text-xs font-medium text-white underline-offset-2 hover:underline"
           >
             Lupa password?
           </a>
@@ -84,17 +89,38 @@ export function LoginFormView({
         </Button>
 
         <div className="flex items-center gap-3 text-xs text-muted">
-          <div className="h-px flex-1 bg-border-muted" />
-          atau
-          <div className="h-px flex-1 bg-border-muted" />
+          <div className="h-px flex-1 bg-white/15" />
+          atau lanjutkan dengan
+          <div className="h-px flex-1 bg-white/15" />
         </div>
 
-        <GoogleButton
-          type="button"
-          onClick={onGoogleSignIn}
-          loading={googleLoading}
-          disabled={isDisabled || googleLoading}
-        />
+        <div className="flex justify-center gap-3">
+          <SocialIconButton
+            label="Masuk dengan Google"
+            icon={<GoogleIcon />}
+            type="button"
+            onClick={onGoogleSignIn}
+            loading={googleLoading}
+            disabled={isDisabled || googleLoading}
+          />
+          <SocialIconButton
+            label="Masuk dengan GitHub (segera hadir)"
+            icon={<GitHubIcon />}
+            type="button"
+            disabled
+          />
+          <SocialIconButton
+            label="Masuk dengan Facebook (segera hadir)"
+            icon={<FacebookIcon />}
+            type="button"
+            disabled
+          />
+        </div>
+
+        <p className="text-center text-xs text-muted">
+          Belum punya akun?{' '}
+          <span className="font-semibold text-white">Daftar gratis</span>
+        </p>
       </form>
     </AuthCard>
   )

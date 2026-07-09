@@ -16,7 +16,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
 
     return (
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={inputId} className="text-sm font-medium text-white">
+        <label htmlFor={inputId} className="text-xs font-medium text-muted">
           {label}
         </label>
         <div className="relative">
@@ -26,8 +26,8 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
             type={visible ? 'text' : 'password'}
             aria-invalid={Boolean(error)}
             aria-describedby={error ? errorId : undefined}
-            className={`w-full rounded-md border bg-glass px-3 py-2 pr-10 text-white placeholder:text-muted outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary ${
-              error ? 'border-error' : 'border-border-muted'
+            className={`w-full rounded-md border bg-input px-3 py-2.5 pr-10 text-input-text placeholder:text-input-placeholder outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary ${
+              error ? 'border-error' : 'border-transparent'
             } ${className}`}
             {...props}
           />
@@ -36,7 +36,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
             onClick={() => setVisible((v) => !v)}
             aria-label={visible ? 'Sembunyikan password' : 'Tampilkan password'}
             aria-pressed={visible}
-            className="absolute inset-y-0 right-0 flex items-center px-3 text-muted outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
+            className="absolute inset-y-0 right-0 flex items-center px-3 text-input-placeholder outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
           >
             {visible ? <EyeOffIcon /> : <EyeIcon />}
           </button>

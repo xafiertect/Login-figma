@@ -10,7 +10,7 @@ export function HomePage() {
   }
 
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-4 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white">
+    <div className="flex min-h-svh flex-col items-center justify-center gap-4 bg-gradient-to-br from-[#3b7dd8] via-[#1c4f8f] to-[#081226] text-white">
       <p>Berhasil masuk sebagai {user?.email}</p>
       <Button onClick={logout}>Keluar</Button>
     </div>

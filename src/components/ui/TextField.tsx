@@ -14,7 +14,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
 
     return (
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={inputId} className="text-sm font-medium text-white">
+        <label htmlFor={inputId} className="text-xs font-medium text-muted">
           {label}
         </label>
         <input
@@ -22,8 +22,8 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
           id={inputId}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          className={`rounded-md border bg-glass px-3 py-2 text-white placeholder:text-muted outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary ${
-            error ? 'border-error' : 'border-border-muted'
+          className={`rounded-md border bg-input px-3 py-2.5 text-input-text placeholder:text-input-placeholder outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary ${
+            error ? 'border-error' : 'border-transparent'
           } ${className}`}
           {...props}
         />

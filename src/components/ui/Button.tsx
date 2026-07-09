@@ -2,15 +2,16 @@ import { forwardRef } from 'react'
 import type { ButtonHTMLAttributes } from 'react'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary'
+  variant?: 'primary' | 'secondary' | 'icon'
   loading?: boolean
 }
 
 const variantClasses: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary:
-    'bg-primary text-white hover:bg-primary-hover disabled:bg-primary/60',
+    'w-full rounded-lg px-4 py-3 bg-primary text-white hover:bg-primary-hover disabled:bg-primary/60',
   secondary:
-    'border border-border-muted bg-transparent text-white hover:bg-white/10 disabled:opacity-60',
+    'rounded-md px-4 py-2 border border-border-muted bg-transparent text-white hover:bg-white/10 disabled:opacity-60',
+  icon: 'h-11 w-11 rounded-md bg-input text-input-text hover:bg-white/90 disabled:opacity-40 disabled:cursor-not-allowed',
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -30,7 +31,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || loading}
         aria-busy={loading}
-        className={`inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed ${variantClasses[variant]} ${className}`}
+        className={`inline-flex items-center justify-center gap-2 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed ${variantClasses[variant]} ${className}`}
         {...props}
       >
         {loading && <Spinner />}

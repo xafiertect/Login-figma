@@ -54,7 +54,7 @@ export function OAuthCallbackPage() {
 
   if (status === 'error') {
     return (
-      <div className="flex min-h-svh flex-col items-center justify-center gap-4 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 px-4">
+      <div className="flex min-h-svh flex-col items-center justify-center gap-4 bg-gradient-to-br from-[#3b7dd8] via-[#1c4f8f] to-[#081226] px-4">
         <div className="w-full max-w-sm rounded-card border border-border bg-glass p-8 text-center shadow-xl backdrop-blur-xl">
           <FormAlert message={errorMessage} />
           <Button
@@ -72,7 +72,7 @@ export function OAuthCallbackPage() {
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-svh items-center justify-center bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white"
+      className="flex min-h-svh items-center justify-center bg-gradient-to-br from-[#3b7dd8] via-[#1c4f8f] to-[#081226] text-white"
     >
       Menyelesaikan proses masuk...
     </div>
